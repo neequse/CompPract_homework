@@ -1,28 +1,28 @@
 // https://github.com/dmvdavydov/CompPract_1bach/issues/4
 public class task_16_09_26 {
 	public static void main(String[] args) {
-		System.out.println("Перевёрнутое число: "+reverse(13450));
-		// System.out.println("Перевёрнутое число: "+(int)reverse(13450));
+		System.out.println("Перевёрнутое число с ведущими нулями: "+reverse(13450));
+		System.out.println("Перевёрнутое число без ведущих нулей: "+Integer.parseInt(reverse(13450)));
 		bounds(12d, 14d, 14d, 15d);
 		numGenerator(17);
 	}
 	
 	
-	public static String reverse(int n) {
+	public static String reverse(long n) {
 	    // не сказано что число не имеет нулей, поэтому я написал вот это чудище
 	    // сменил сигнатуру функции и использовал рекурсию - это вроде не запрещено
 	    if (n==0) return "0";
-	    int digit=n%10;
+	    int digit=(int)(n%10);
 	    if (digit==0) return ("0"+reverse(n/10));
-	    else { // REMARK: забыли закрыть блок else {...}, а в остальном всё хорошо
+	    else {
 	        long rev=0;
-			// лонг потому что не все перевёртыши поместятся в инт
 	        while (n>0) {
 	            rev=rev*10+n%10;
 	            n/=10;
 	        }
 	    return ""+rev;
 		// если хвостовые нули не нужны, то достаточно явно перевести в целочисленный тип данных как на 5-ой строке
+	}
 	}
 	
 	
@@ -55,5 +55,4 @@ public class task_16_09_26 {
 	    else System.out.println("Нету таких чисел");
 	    
 	}
-	
 }
