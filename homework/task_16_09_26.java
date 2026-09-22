@@ -14,7 +14,7 @@ public class task_16_09_26 {
 	    if (n==0) return "0";
 	    int digit=n%10;
 	    if (digit==0) return ("0"+reverse(n/10));
-	    else {
+	    else { // REMARK: забыли закрыть блок else {...}, а в остальном всё хорошо
 	        long rev=0;
 			// лонг потому что не все перевёртыши поместятся в инт
 	        while (n>0) {
