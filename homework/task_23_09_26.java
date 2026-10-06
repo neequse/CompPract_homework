@@ -47,7 +47,7 @@ public class task_23_09_26 {
 
 
 	public static boolean isPalindrome(String n) {
-		for (int i = 0, j = n.length() - 1; i < j; i++, j--) {
+		for (int i = 0, j = n.length() - 1; i < j; i++, j--) { // REMARK: это, конечно, красиво, но зачастую такие конструкции усложнят читаемость кода и излишние.
 			if (n.charAt(i) != n.charAt(j)) return false;
 		}
 		return true;
@@ -65,6 +65,8 @@ public class task_23_09_26 {
 		int  maxPos = strLen - subLen;
 
 		for (int pos = str.indexOf(firstChar); pos != -1 && pos <= maxPos; pos = str.indexOf(firstChar, pos + 1)) {
+			// REMARK: использование встроенных функций в частности для инициализации pos, не очень хорошо, можно посмотреть код indexOf
+			// чтобы увидеть, что происходит под капотом https://github.com/AdoptOpenJDK/openjdk-jdk11/blob/master/src/java.base/share/classes/java/lang/StringLatin1.java#L233
 			int offset = 1; // первый сивол уже совпал поэтому начинаем со второго
 			while (offset < subLen && substr.charAt(offset) == str.charAt(pos + offset)) {
 				offset++;
@@ -85,7 +87,7 @@ public class task_23_09_26 {
 
 
 	public static String firstWord(String str) {
-		// я не совсем понял почему нельзя просто по аналогии со встроенным методом сделать так:
+		// я не совсем понял почему нельзя просто по аналогии со встроенным методом сделать так: // REMARK: можно, но см. выше про indexOf()
 		// if (str.indexOf(" ")!=-1) return subStr(str, 0, str.indexOf(" "));
 		// else return str;
 		// на всякий случай написал ещё олин вариант
