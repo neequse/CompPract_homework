@@ -1,6 +1,6 @@
 // https://github.com/dmvdavydov/CompPract_1bach/issues/10
 
-import homework.helpers.matrixHelper;
+import homework.helpers.MatrixHelper;
 import java.util.Arrays;
 import java.util.function.Supplier;
 
@@ -17,44 +17,44 @@ public class task_11_11_26 {
   public static void matrices() {
     // матрицы заполняются числами от 0 до bound = 64
     int size = 4; // размер квадратных матрицы
-    int[][] A = matrixHelper.randomMatrix(size, size);
-    int[][] B = matrixHelper.randomMatrix(size, size);
+    int[][] A = MatrixHelper.randomMatrix(size, size);
+    int[][] B = MatrixHelper.randomMatrix(size, size);
 
     System.out.println("=== Исходные матрицы ===");
     System.out.println("Матрица A:");
-    matrixHelper.printlnMatrix(A);
+    MatrixHelper.printlnMatrix(A);
     System.out.println("Матрица B:");
-    matrixHelper.printlnMatrix(B);
+    MatrixHelper.printlnMatrix(B);
     System.out.println();
 
     // сложение
-    int[][] C = matrixHelper.addMX(A, B);
+    int[][] C = MatrixHelper.addMX(A, B);
     System.out.println("=== Сложение A + B ===");
-    matrixHelper.printlnMatrix(C);
+    MatrixHelper.printlnMatrix(C);
     System.out.println();
 
     // вычитание
-    int[][] D = matrixHelper.subtractMX(A, B);
+    int[][] D = MatrixHelper.subtractMX(A, B);
     System.out.println("=== Вычитание A - B ===");
-    matrixHelper.printlnMatrix(D);
+    MatrixHelper.printlnMatrix(D);
     System.out.println();
 
     // перемножение матриц
-    int[][] E = matrixHelper.productMX_MX(A, B);
+    int[][] E = MatrixHelper.productMX_MX(A, B);
     System.out.println("=== Перемножение A * B ===");
-    matrixHelper.printlnMatrix(E);
+    MatrixHelper.printlnMatrix(E);
     System.out.println();
 
     // умножение матрицы на число
-    int[][] F = matrixHelper.productNum_MX(A, 3);
+    int[][] F = MatrixHelper.productNum_MX(A, 3);
     System.out.println("=== Умножение A на число 3 ===");
-    matrixHelper.printlnMatrix(F);
+    MatrixHelper.printlnMatrix(F);
     System.out.println();
 
     // сумма элементов
-    int sumA = matrixHelper.sum(A);
-    int sumB = matrixHelper.sum(B);
-    int sumC = matrixHelper.sum(C);
+    int sumA = MatrixHelper.sum(A);
+    int sumB = MatrixHelper.sum(B);
+    int sumC = MatrixHelper.sum(C);
     System.out.println("=== Сумма элементов ===");
     System.out.println("Сумма элементов A = " + sumA);
     System.out.println("Сумма элементов B = " + sumB);
@@ -67,26 +67,26 @@ public class task_11_11_26 {
     int[][] X = { { 1, 2 }, { 3, 4 } };
     int[][] Y = { { 5, 6 }, { 7, 8 } };
     System.out.println("X:");
-    matrixHelper.printlnMatrix(X);
+    MatrixHelper.printlnMatrix(X);
     System.out.println("Y:");
-    matrixHelper.printlnMatrix(Y);
+    MatrixHelper.printlnMatrix(Y);
     System.out.println("X + Y:");
-    matrixHelper.printlnMatrix(matrixHelper.addMX(X, Y));
+    MatrixHelper.printlnMatrix(MatrixHelper.addMX(X, Y));
     System.out.println("X - Y:");
-    matrixHelper.printlnMatrix(matrixHelper.subtractMX(X, Y));
+    MatrixHelper.printlnMatrix(MatrixHelper.subtractMX(X, Y));
     System.out.println("X * Y:");
-    matrixHelper.printlnMatrix(matrixHelper.productMX_MX(X, Y));
-    System.out.println("sum(X) = " + matrixHelper.sum(X) + ", sum(Y) = " + matrixHelper.sum(Y));
+    MatrixHelper.printlnMatrix(MatrixHelper.productMX_MX(X, Y));
+    System.out.println("sum(X) = " + MatrixHelper.sum(X) + ", sum(Y) = " + MatrixHelper.sum(Y));
   }
 
   public static void comparison(int sizeMX, int sizeSample) {
     System.out.println("Сравнение произведения матриц с разными внешними циклами");
     System.out.println("Матрицы размера " + sizeMX + "×" + sizeMX + ", считаются по " + sizeSample
         + " раз каждая.");
-    int[][] A = matrixHelper.randomMatrix(sizeMX, sizeMX);
-    int[][] B = matrixHelper.randomMatrix(sizeMX, sizeMX);
-    long[] rowMajor = bench(sizeSample, () -> matrixHelper.comparison_RowMajor(A, B));
-    long[] colMajor = bench(sizeSample, () -> matrixHelper.comparison_ColumnMajor(A, B));
+    int[][] A = MatrixHelper.randomMatrix(sizeMX, sizeMX);
+    int[][] B = MatrixHelper.randomMatrix(sizeMX, sizeMX);
+    long[] rowMajor = bench(sizeSample, () -> MatrixHelper.comparison_RowMajor(A, B));
+    long[] colMajor = bench(sizeSample, () -> MatrixHelper.comparison_ColumnMajor(A, B));
     double time1 = Arrays.stream(rowMajor).average().orElse(0) / 1_000_000;
     double time2 = Arrays.stream(colMajor).average().orElse(0) / 1_000_000;
     double diff = Math.abs(time1 - time2) / Math.min(time1, time2) * 100;
@@ -100,7 +100,7 @@ public class task_11_11_26 {
 
   public static long[] bench(int sampleSize, Supplier<?> function) {
     long[] res = new long[sampleSize];
-    // прогрев +10 итераций и перезапись послених в первые
+    // прогрев +10 итераций и перезапись последних в первые
     for (int i = 0; i < sampleSize + 10; i++) {
       long start = System.nanoTime();
       function.get();
