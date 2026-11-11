@@ -2,7 +2,7 @@ package homework.helpers;
 
 import java.util.Random;
 
-public class matrixHelper {
+public class MatrixHelper {
   static int bound = 64;
 
   // сумма
