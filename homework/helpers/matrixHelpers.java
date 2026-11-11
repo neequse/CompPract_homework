@@ -1,4 +1,4 @@
-package helpers;
+package homework.helpers;
 
 import java.util.Random;
 
