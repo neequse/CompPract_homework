@@ -49,12 +49,16 @@ public class MatrixHelper {
         String element = String.valueOf(mx[row][col]);
         int padding = maxWidth[col] - element.length();
 
-        if (col == 0)
+        if (col == 0) {
+          for (int p = 0; p < padding; p++)
+            System.out.print(" ");
           System.out.print(element);
-        else
-          System.out.print(", \t" + element);
-        for (int p = 0; p < padding; p++)
-          System.out.print(" ");
+        } else {
+          System.out.print(", \t");
+          for (int p = 0; p < padding; p++)
+            System.out.print(" ");
+          System.out.print(element);
+        }
       }
       if (row == mx.length - 1)
         System.out.print("]");
@@ -74,7 +78,7 @@ public class MatrixHelper {
   }
 
   // генерация
-  static Random RANDOM = new Random();
+  private static Random RANDOM = new Random();
 
   public static int[] randomArray(int len) {
     int[] array = new int[len];
@@ -84,60 +88,62 @@ public class MatrixHelper {
   }
 
   public static int[][] randomMatrix(int rows, int columns) {
-    int[][] mx = new int[rows][columns];
+    int[][] matrix = new int[rows][columns];
     for (int i = 0; i < rows; i++) {
       for (int j = 0; j < columns; j++) {
-        mx[i][j] = RANDOM.nextInt(bound);
+        matrix[i][j] = RANDOM.nextInt(bound);
       }
     }
-    return mx;
+    return matrix;
   }
 
   // арифметика
   public static int[][] addMX(int[][] mx1, int[][] mx2) {
     int rows = mx1.length;
     int columns = mx1[0].length;
-    int[][] mx = new int[rows][columns];
+    int[][] matrix = new int[rows][columns];
     for (int i = 0; i < rows; i++) {
       for (int j = 0; j < columns; j++)
-        mx[i][j] = mx1[i][j] + mx2[i][j];
+        matrix[i][j] = mx1[i][j] + mx2[i][j];
     }
-    return mx;
+    return matrix;
   }
 
-  public static int[][] productNum_MX(int[][] mx, int multiplier) {
+  public static int[][] productNum_MX(int multiplier, int[][] mx) {
     int rows = mx.length;
     int columns = mx[0].length;
-    int[][] result = new int[rows][columns];
+    int[][] matrix = new int[rows][columns];
     for (int i = 0; i < rows; i++) {
       for (int j = 0; j < columns; j++) {
-        result[i][j] = multiplier * mx[i][j];
+        matrix[i][j] = multiplier * mx[i][j];
       }
     }
-    return result;
+    return matrix;
   }
 
   public static int[][] subtractMX(int[][] mx1, int[][] mx2) {
-    return addMX(mx1, productNum_MX(mx2, -1));
+    return addMX(mx1, productNum_MX(-1, mx2));
   }
 
   public static int[][] productMX_MX(int[][] mx1, int[][] mx2) {
     int rows = mx1.length;
     int inner = mx1[0].length;
     int columns = mx2[0].length;
-    int[][] mx = new int[rows][columns];
+    int[][] matrix = new int[rows][columns];
+
     for (int i = 0; i < rows; i++) {
-      for (int j = 0; j < columns; j++) {
-        mx[i][j] = 0;
-        for (int k = 0; k < inner; k++) {
-          mx[i][j] += mx1[i][k] * mx2[k][j];
+      for (int k = 0; k < inner; k++) {
+        int mx1_ik = mx1[i][k];
+        for (int j = 0; j < columns; j++) {
+          matrix[i][j] += mx1_ik * mx2[k][j];
         }
       }
     }
-    return mx;
+    return matrix;
   }
 
   // для сравнения
+
   public static int[][] comparison_RowMajor(int[][] mx1, int[][] mx2) {
     return productMX_MX(mx1, mx2);
   }
@@ -146,16 +152,13 @@ public class MatrixHelper {
     int rows = mx1.length;
     int inner = mx1[0].length;
     int columns = mx2[0].length;
-    int[][] mx = new int[rows][columns];
-
-    for (int i = 0; i < rows; i++) {
+    int[][] matrix = new int[rows][columns];
+    for (int j = 0; j < columns; j++)
       for (int k = 0; k < inner; k++) {
-        int mx_ik = mx1[i][k];
-        for (int j = 0; j < columns; j++) {
-          mx[i][j] += mx_ik * mx2[k][j];
-        }
+        int mx2_kj = mx2[k][j];
+        for (int i = 0; i < rows; i++)
+          matrix[i][j] += mx1[i][k] * mx2_kj;
       }
-    }
-    return mx;
+    return matrix;
   }
 }
