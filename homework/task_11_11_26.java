@@ -5,13 +5,16 @@ import java.util.Arrays;
 import java.util.function.Supplier;
 
 public class task_11_11_26 {
-  public static void main(String[] args) {
+  public static void main() {
     matrices();
     System.out.println();
-    comparison(100, 20);
+    for (int size : new int[] { 20, 50, 100, 200, 300, 500, 1000 }) {
+      comparison(size, 10);
+      System.out.println();
+    }
     // извините, чем сложнее задание чем интереснее его делать
     // я обязательно сделаю задания 8 и 9 обещаю
-    // ... когда-нибудь 
+    // ... когда-нибудь
   }
 
   public static void matrices() {
@@ -46,7 +49,7 @@ public class task_11_11_26 {
     System.out.println();
 
     // умножение матрицы на число
-    int[][] F = MatrixHelper.productNum_MX(A, 3);
+    int[][] F = MatrixHelper.productNum_MX(3, A);
     System.out.println("=== Умножение A на число 3 ===");
     MatrixHelper.printlnMatrix(F);
     System.out.println();
