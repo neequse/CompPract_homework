@@ -5,7 +5,7 @@ import java.util.Arrays;
 import java.util.function.Supplier;
 
 public class task_11_11_26 {
-  public static void main() {
+  public static void main(String[] args) {
     matrices();
     System.out.println();
     for (int size : new int[] { 20, 50, 100, 200, 300, 500, 1000 }) {
