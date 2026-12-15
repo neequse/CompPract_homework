@@ -1,6 +1,7 @@
 package homework.helpers;
 
 import java.util.Objects;
+import java.util.function.Function;
 import java.util.function.Supplier;
 
 public class TestRunner {
@@ -13,7 +14,6 @@ public class TestRunner {
     System.out.println("\n=== " + suiteName + " ===");
   }
 
-  // Проверка возвращаемого значения любого типа (Integer, Matrix и т.д.)
   public <T> void check(String name, Supplier<T> action, T expected) {
     try {
       T result = action.get();
@@ -30,7 +30,6 @@ public class TestRunner {
     }
   }
 
-  // Проверка ожидаемого исключения (для методов с возвращаемым значением или void)
   public void checkThrows(String name, Runnable action, Class<? extends Exception> expectedEx) {
     try {
       action.run();
@@ -47,7 +46,39 @@ public class TestRunner {
     }
   }
 
+
+  public static <T, R> long[] bench(int n, Function<T, R> func, T arg) {
+    long[] res = new long[n];
+    long startTime;
+    int warmup = 10;
+    for (int i = 0; i < n + warmup; i++) {
+      startTime = System.nanoTime();
+      func.apply(arg);
+      long elapsed = System.nanoTime() - startTime;
+      if (i >= warmup) {
+        res[i - warmup] = elapsed;
+      }
+    }
+    return res;
+  }
+
+
+  public static <T> long[] benchVoid(int n, java.util.function.Consumer<T> func, T arg) {
+    long[] res = new long[n];
+    long startTime;
+    int warmup = 10;
+    for (int i = 0; i < n + warmup; i++) {
+      startTime = System.nanoTime();
+      func.accept(arg);
+      long elapsed = System.nanoTime() - startTime;
+      if (i >= warmup) {
+        res[i - warmup] = elapsed;
+      }
+    }
+    return res;
+  }
+
   public void summary() {
-    System.out.println("\n\n" + suiteName + " — пройдено: " + passed + ", провалено: " + failed);
+    System.out.println("\n" + suiteName + " — пройдено: " + passed + ", провалено: " + failed);
   }
 }
